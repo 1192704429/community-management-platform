@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.NoticeDao">
+
+    <select id="findList" parameterType="com.community.api.dto.NoticeDTO" resultType="com.community.api.dto.NoticeDTO">
+        select
+        notice.*
+        from notice notice
+        <where>
+            <if test="id != null and id != ''">and notice.id = #{id}</if>
+            <if test="ntTitle != null and ntTitle != ''">and notice.nt_title like concat('%',#{ntTitle},'%')</if>
+            <if test="ntInfo != null and ntInfo != ''">and notice.nt_info = #{ntInfo}</if>
+            <if test="ntBanner != null and ntBanner != ''">and notice.nt_banner = #{ntBanner}</if>
+            <if test="ntContent != null and ntContent != ''">and notice.nt_content = #{ntContent}</if>
+            <if test="ntStatus != null and ntStatus != ''">and notice.nt_status = #{ntStatus}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.NoticeDTO" resultType="java.lang.Integer">
+        select count(*) from notice notice
+        <where>
+            <if test="id != null and id != ''">and notice.id = #{id}</if>
+            <if test="ntTitle != null and ntTitle != ''">and notice.nt_title like concat('%',#{ntTitle},'%')</if>
+            <if test="ntInfo != null and ntInfo != ''">and notice.nt_info = #{ntInfo}</if>
+            <if test="ntBanner != null and ntBanner != ''">and notice.nt_banner = #{ntBanner}</if>
+            <if test="ntContent != null and ntContent != ''">and notice.nt_content = #{ntContent}</if>
+            <if test="ntStatus != null and ntStatus != ''">and notice.nt_status = #{ntStatus}</if>
+        </where>
+    </select>
+
+</mapper>

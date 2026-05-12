@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.OnwerHouseDao">
+
+    <select id="findList" parameterType="com.community.api.dto.OnwerHouseDTO" resultType="com.community.api.dto.OnwerHouseDTO">
+        select
+        onwerHouse.*,
+        owners.nickname,
+        owners.header_img,
+        owners.tel
+        from onwer_house onwerHouse
+        left join owners owners on onwerHouse.owner_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and onwerHouse.id = #{id}</if>
+            <if test="location != null and location != ''">and onwerHouse.location like concat('%',#{location},'%')</if>
+            <if test="detail != null and detail != ''">and onwerHouse.detail = #{detail}</if>
+            <if test="coverImg != null and coverImg != ''">and onwerHouse.cover_img = #{coverImg}</if>
+            <if test="detailImg != null and detailImg != ''">and onwerHouse.detail_img = #{detailImg}</if>
+            <if test="price != null and price != ''">and onwerHouse.price = #{price}</if>
+            <if test="createTime != null and createTime != ''">and onwerHouse.create_time = #{createTime}</if>
+            <if test="ownerId != null and ownerId != ''">and onwerHouse.owner_id = #{ownerId}</if>
+            <if test="status != null">and onwerHouse.status = #{status}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.OnwerHouseDTO" resultType="java.lang.Integer">
+        select count(*) from onwer_house onwerHouse
+        left join owners owners on onwerHouse.owner_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and onwerHouse.id = #{id}</if>
+            <if test="location != null and location != ''">and onwerHouse.location like concat('%',#{location},'%')</if>
+            <if test="detail != null and detail != ''">and onwerHouse.detail = #{detail}</if>
+            <if test="coverImg != null and coverImg != ''">and onwerHouse.cover_img = #{coverImg}</if>
+            <if test="detailImg != null and detailImg != ''">and onwerHouse.detail_img = #{detailImg}</if>
+            <if test="price != null and price != ''">and onwerHouse.price = #{price}</if>
+            <if test="createTime != null and createTime != ''">and onwerHouse.create_time = #{createTime}</if>
+            <if test="ownerId != null and ownerId != ''">and onwerHouse.owner_id = #{ownerId}</if>
+            <if test="status != null">and onwerHouse.status = #{status}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+    </select>
+
+</mapper>

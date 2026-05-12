@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.ManagesDao">
+
+    <select id="findList" parameterType="com.community.api.dto.ManagesDTO" resultType="com.community.api.dto.ManagesDTO">
+        select
+        manages.*
+        from manages manages
+        <where>
+            <if test="id != null and id != ''">and manages.id = #{id}</if>
+            <if test="account != null and account != ''">and manages.account = #{account}</if>
+            <if test="pwd != null and pwd != ''">and manages.pwd = #{pwd}</if>
+            <if test="img != null and img != ''">and manages.img = #{img}</if>
+            <if test="name != null and name != ''">and manages.name like concat('%',#{name},'%')</if>
+            <if test="createTime != null and createTime != ''">and manages.create_time = #{createTime}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.ManagesDTO" resultType="java.lang.Integer">
+        select count(*) from manages manages
+        <where>
+            <if test="id != null and id != ''">and manages.id = #{id}</if>
+            <if test="account != null and account != ''">and manages.account = #{account}</if>
+            <if test="pwd != null and pwd != ''">and manages.pwd = #{pwd}</if>
+            <if test="img != null and img != ''">and manages.img = #{img}</if>
+            <if test="name != null and name != ''">and manages.name like concat('%',#{name},'%')</if>
+            <if test="createTime != null and createTime != ''">and manages.create_time = #{createTime}</if>
+        </where>
+    </select>
+
+</mapper>

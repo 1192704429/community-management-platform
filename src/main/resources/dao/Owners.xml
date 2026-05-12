@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.OwnersDao">
+
+    <select id="findList" parameterType="com.community.api.dto.OwnersDTO" resultType="com.community.api.dto.OwnersDTO">
+        select
+        owners.*
+        from owners owners
+        <where>
+            <if test="id != null and id != ''">and owners.id = #{id}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="idCard != null and idCard != ''">and owners.id_card = #{idCard}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+            <if test="localtion != null and localtion != ''">and owners.localtion = #{localtion}</if>
+            <if test="sex != null and sex != ''">and owners.sex = #{sex}</if>
+            <if test="createTime != null and createTime != ''">and owners.create_time = #{createTime}</if>
+            <if test="username != null and username != ''">and owners.username = #{username}</if>
+            <if test="password != null and password != ''">and owners.password = #{password}</if>
+            <if test="homeId != null and homeId != ''">and owners.home_id = #{homeId}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.OwnersDTO" resultType="java.lang.Integer">
+        select count(*) from owners owners
+        <where>
+            <if test="id != null and id != ''">and owners.id = #{id}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="idCard != null and idCard != ''">and owners.id_card = #{idCard}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+            <if test="localtion != null and localtion != ''">and owners.localtion = #{localtion}</if>
+            <if test="sex != null and sex != ''">and owners.sex = #{sex}</if>
+            <if test="createTime != null and createTime != ''">and owners.create_time = #{createTime}</if>
+            <if test="username != null and username != ''">and owners.username = #{username}</if>
+            <if test="password != null and password != ''">and owners.password = #{password}</if>
+            <if test="homeId != null and homeId != ''">and owners.home_id = #{homeId}</if>
+        </where>
+    </select>
+
+</mapper>

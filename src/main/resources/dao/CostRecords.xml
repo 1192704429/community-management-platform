@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.CostRecordsDao">
+
+    <select id="findList" parameterType="com.community.api.dto.CostRecordsDTO" resultType="com.community.api.dto.CostRecordsDTO">
+        select
+        costRecords.*,
+        costType.type_name
+        from cost_records costRecords
+        left join cost_type costType on costRecords.type_id = costType.id
+        <where>
+            <if test="id != null and id != ''">and costRecords.id = #{id}</if>
+            <if test="typeId != null and typeId != ''">and costRecords.type_id = #{typeId}</if>
+            <if test="price != null and price != ''">and costRecords.price = #{price}</if>
+            <if test="remark != null and remark != ''">and costRecords.remark = #{remark}</if>
+            <if test="createTime != null and createTime != ''">and costRecords.create_time = #{createTime}</if>
+            <if test="typeName != null and typeName != ''">and costType.type_name like concat('%',#{typeName},'%')</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.CostRecordsDTO" resultType="java.lang.Integer">
+        select count(*) from cost_records costRecords
+        left join cost_type costType on costRecords.type_id = costType.id
+        <where>
+            <if test="id != null and id != ''">and costRecords.id = #{id}</if>
+            <if test="typeId != null and typeId != ''">and costRecords.type_id = #{typeId}</if>
+            <if test="price != null and price != ''">and costRecords.price = #{price}</if>
+            <if test="remark != null and remark != ''">and costRecords.remark = #{remark}</if>
+            <if test="createTime != null and createTime != ''">and costRecords.create_time = #{createTime}</if>
+            <if test="typeName != null and typeName != ''">and costType.type_name like concat('%',#{typeName},'%')</if>
+        </where>
+    </select>
+
+</mapper>

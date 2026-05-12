@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.CostTypeDao">
+
+    <select id="findList" parameterType="com.community.api.dto.CostTypeDTO" resultType="com.community.api.dto.CostTypeDTO">
+        select
+        costType.*
+        from cost_type costType
+        <where>
+            <if test="id != null and id != ''">and costType.id = #{id}</if>
+            <if test="typeName != null and typeName != ''">and costType.type_name like concat('%',#{typeName},'%')</if>
+            <if test="createTime != null and createTime != ''">and costType.create_time = #{createTime}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.CostTypeDTO" resultType="java.lang.Integer">
+        select count(*) from cost_type costType
+        <where>
+            <if test="id != null and id != ''">and costType.id = #{id}</if>
+            <if test="typeName != null and typeName != ''">and costType.type_name like concat('%',#{typeName},'%')</if>
+            <if test="createTime != null and createTime != ''">and costType.create_time = #{createTime}</if>
+        </where>
+    </select>
+
+</mapper>

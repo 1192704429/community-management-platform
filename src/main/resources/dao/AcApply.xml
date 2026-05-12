@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.AcApplyDao">
+
+    <select id="findList" parameterType="com.community.api.dto.AcApplyDTO"
+            resultType="com.community.api.dto.AcApplyDTO">
+        select
+        acApply.*,
+        activity.ac_name,
+        activity.end_time,
+        activity.start_time,
+        activity.ac_location,
+        owners.nickname,
+        owners.header_img,
+        owners.tel
+        from ac_apply acApply
+        left join activity activity on acApply.ac_id = activity.id
+        left join owners owners on acApply.user_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and acApply.id = #{id}</if>
+            <if test="userId != null and userId != ''">and acApply.user_id = #{userId}</if>
+            <if test="acId != null and acId != ''">and acApply.ac_id = #{acId}</if>
+            <if test="status != null and status != ''">and acApply.status = #{status}</if>
+            <if test="cases != null and cases != ''">and acApply.cases = #{cases}</if>
+            <if test="acName != null and acName != ''">and activity.ac_name like concat('%',#{acName},'%')</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.AcApplyDTO" resultType="java.lang.Integer">
+        select count(*) from ac_apply acApply
+        left join activity activity on acApply.ac_id = activity.id
+        left join owners owners on acApply.user_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and acApply.id = #{id}</if>
+            <if test="userId != null and userId != ''">and acApply.user_id = #{userId}</if>
+            <if test="acId != null and acId != ''">and acApply.ac_id = #{acId}</if>
+            <if test="status != null and status != ''">and acApply.status = #{status}</if>
+            <if test="cases != null and cases != ''">and acApply.cases = #{cases}</if>
+            <if test="acName != null and acName != ''">and activity.ac_name like concat('%',#{acName},'%')</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+    </select>
+
+</mapper>

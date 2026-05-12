@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.StallDao">
+
+    <select id="findList" parameterType="com.community.api.dto.StallDTO" resultType="com.community.api.dto.StallDTO">
+        select
+        stall.*,
+        owners.nickname,
+        owners.header_img,
+        owners.tel
+        from stall stall
+        left join owners owners on stall.onwer_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and stall.id = #{id}</if>
+            <if test="stallName != null and stallName != ''">and stall.stall_name like concat('%',#{stallName},'%')</if>
+            <if test="price != null and price != ''">and stall.price = #{price}</if>
+            <if test="stallUnit != null and stallUnit != ''">and stall.stall_unit = #{stallUnit}</if>
+            <if test="onwerId != null and onwerId != ''">and stall.onwer_id = #{onwerId}</if>
+            <if test="stallImg != null and stallImg != ''">and stall.stall_img = #{stallImg}</if>
+            <if test="status != null">and stall.status = #{status}</if>
+            <if test="createTime != null and createTime != ''">and stall.create_time = #{createTime}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.StallDTO" resultType="java.lang.Integer">
+        select count(*) from stall stall
+        left join owners owners on stall.onwer_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and stall.id = #{id}</if>
+            <if test="stallName != null and stallName != ''">and stall.stall_name like concat('%',#{stallName},'%')</if>
+            <if test="price != null and price != ''">and stall.price = #{price}</if>
+            <if test="stallUnit != null and stallUnit != ''">and stall.stall_unit = #{stallUnit}</if>
+            <if test="onwerId != null and onwerId != ''">and stall.onwer_id = #{onwerId}</if>
+            <if test="stallImg != null and stallImg != ''">and stall.stall_img = #{stallImg}</if>
+            <if test="status != null">and stall.status = #{status}</if>
+            <if test="createTime != null and createTime != ''">and stall.create_time = #{createTime}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+    </select>
+
+</mapper>

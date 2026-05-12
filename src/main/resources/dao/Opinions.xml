@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.OpinionsDao">
+
+    <select id="findList" parameterType="com.community.api.dto.OpinionsDTO" resultType="com.community.api.dto.OpinionsDTO">
+        select
+        opinions.*,
+        owners.nickname,
+        owners.header_img,
+        owners.tel
+        from opinions opinions
+        left join owners owners on opinions.user_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and opinions.id = #{id}</if>
+            <if test="userId != null and userId != ''">and opinions.user_id = #{userId}</if>
+            <if test="info != null and info != ''">and opinions.info = #{info}</if>
+            <if test="createTime != null and createTime != ''">and opinions.create_time = #{createTime}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.OpinionsDTO" resultType="java.lang.Integer">
+        select count(*) from opinions opinions
+        left join owners owners on opinions.user_id = owners.id
+        <where>
+            <if test="id != null and id != ''">and opinions.id = #{id}</if>
+            <if test="userId != null and userId != ''">and opinions.user_id = #{userId}</if>
+            <if test="info != null and info != ''">and opinions.info = #{info}</if>
+            <if test="createTime != null and createTime != ''">and opinions.create_time = #{createTime}</if>
+            <if test="nickname != null and nickname != ''">and owners.nickname like concat('%',#{nickname},'%')</if>
+            <if test="headerImg != null and headerImg != ''">and owners.header_img = #{headerImg}</if>
+            <if test="tel != null and tel != ''">and owners.tel like concat('%',#{tel},'%')</if>
+        </where>
+    </select>
+
+</mapper>

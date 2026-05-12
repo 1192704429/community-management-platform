@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.ApplysDao">
+
+    <select id="findList" parameterType="com.community.api.dto.ApplysDTO" resultType="com.community.api.dto.ApplysDTO">
+        select
+        applys.*,
+        owners.nickname,
+        owners.header_img,
+        houses.house_num,
+        ats.type_name
+        from applys applys
+        left join houses houses on applys.home_id = houses.id
+        left join owners owners on applys.user_id = owners.id
+        left join apply_type ats on ats.id = applys.type_id
+        <where>
+            <if test="id != null and id != ''">and applys.id = #{id}</if>
+            <if test="homeId != null and homeId != ''">and applys.home_id = #{homeId}</if>
+            <if test="detailImg != null and detailImg != ''">and applys.detail_img = #{detailImg}</if>
+            <if test="userId != null and userId != ''">and applys.user_id = #{userId}</if>
+            <if test="info != null and info != ''">and applys.info = #{info}</if>
+            <if test="createTime != null and createTime != ''">and applys.create_time = #{createTime}</if>
+            <if test="updateTime != null and updateTime != ''">and applys.update_time = #{updateTime}</if>
+            <if test="status != null and status != ''">and applys.status = #{status}</if>
+            <if test="remark != null and remark != ''">and applys.remark = #{remark}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.ApplysDTO" resultType="java.lang.Integer">
+        select count(*) from applys applys
+        left join houses houses on applys.home_id = houses.id
+        left join owners owners on applys.user_id = owners.id
+        left join apply_type ats on ats.id = applys.type_id
+        <where>
+            <if test="id != null and id != ''">and applys.id = #{id}</if>
+            <if test="homeId != null and homeId != ''">and applys.home_id = #{homeId}</if>
+            <if test="detailImg != null and detailImg != ''">and applys.detail_img = #{detailImg}</if>
+            <if test="userId != null and userId != ''">and applys.user_id = #{userId}</if>
+            <if test="info != null and info != ''">and applys.info = #{info}</if>
+            <if test="createTime != null and createTime != ''">and applys.create_time = #{createTime}</if>
+            <if test="updateTime != null and updateTime != ''">and applys.update_time = #{updateTime}</if>
+            <if test="status != null and status != ''">and applys.status = #{status}</if>
+            <if test="remark != null and remark != ''">and applys.remark = #{remark}</if>
+        </where>
+    </select>
+
+</mapper>

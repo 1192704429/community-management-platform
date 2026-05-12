@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.community.api.dao.CostDetailDao">
+
+    <select id="findList" parameterType="com.community.api.dto.CostDetailDTO" resultType="com.community.api.dto.CostDetailDTO">
+        select
+        costDetail.*,
+        houses.house_num,
+        costRecords.type_id,
+        costRecords.title,
+        costRecords.price as priceOne
+        from cost_detail costDetail
+        left join houses houses on costDetail.house_id = houses.id
+		left join cost_records costRecords on costDetail.record_id = costRecords.id
+        <where>
+            <if test="id != null and id != ''">and costDetail.id = #{id}</if>
+            <if test="houseId != null and houseId != ''">and costDetail.house_id = #{houseId}</if>
+            <if test="recordId != null and recordId != ''">and costDetail.record_id = #{recordId}</if>
+            <if test="createTime != null and createTime != ''">and costDetail.create_time = #{createTime}</if>
+            <if test="price != null and price != ''">and costDetail.price = #{price}</if>
+            <if test="houseNum != null and houseNum != ''">and houses.house_num like concat('%',#{houseNum},'%')</if>
+            <if test="typeId != null and typeId != ''">and costRecords.type_id = #{typeId}</if>
+            <if test="price != null and price != ''">and costRecords.price = #{price}</if>
+        </where>
+        order by id desc
+        <if test="current != null and pageSize != null">
+            limit #{current},#{pageSize}
+        </if>
+    </select>
+
+    <select id="findPageCount" parameterType="com.community.api.dto.CostDetailDTO" resultType="java.lang.Integer">
+        select count(*) from cost_detail costDetail
+        left join houses houses on costDetail.house_id = houses.id
+		left join cost_records costRecords on costDetail.record_id = costRecords.id
+        <where>
+            <if test="id != null and id != ''">and costDetail.id = #{id}</if>
+            <if test="houseId != null and houseId != ''">and costDetail.house_id = #{houseId}</if>
+            <if test="recordId != null and recordId != ''">and costDetail.record_id = #{recordId}</if>
+            <if test="createTime != null and createTime != ''">and costDetail.create_time = #{createTime}</if>
+            <if test="price != null and price != ''">and costDetail.price = #{price}</if>
+            <if test="houseNum != null and houseNum != ''">and houses.house_num like concat('%',#{houseNum},'%')</if>
+            <if test="typeId != null and typeId != ''">and costRecords.type_id = #{typeId}</if>
+            <if test="price != null and price != ''">and costRecords.price = #{price}</if>
+        </where>
+    </select>
+
+</mapper>
